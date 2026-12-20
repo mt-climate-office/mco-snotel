@@ -188,3 +188,9 @@ variable "freshness_max_age_days" {
   type        = number
   default     = 2
 }
+
+variable "index_code" {
+  description = "University index code central IT bills this stack's AWS costs to (mco-aws catalog/index-codes.yml)"
+  type        = string
+  default     = "MFR044"
+}
