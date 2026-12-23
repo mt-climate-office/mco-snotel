@@ -74,7 +74,7 @@ resource "aws_cloudwatch_event_rule" "task_failed" {
     "detail-type" = ["ECS Task State Change"]
     detail = {
       clusterArn = [aws_ecs_cluster.pipeline.arn]
-      # Shadow tasks (shadow.tf) are tests: their failures do not alert.
+      # Excludes the retired shadow task family (2026-12-23); inert now.
       taskDefinitionArn = [{ "anything-but" = { prefix = "arn:aws:ecs:${var.aws_region}:${var.aws_account_id}:task-definition/${var.project_name}-shadow:" } }]
       lastStatus        = ["STOPPED"]
       "$or" = [

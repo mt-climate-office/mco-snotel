@@ -11,7 +11,7 @@ resource "aws_ecs_cluster" "pipeline" {
 
 resource "aws_ecs_cluster_capacity_providers" "pipeline" {
   cluster_name = aws_ecs_cluster.pipeline.name
-  # FARGATE_SPOT is used only by the shadow task (shadow.tf).
+  # FARGATE_SPOT runs the scheduled tasks (since 2026-12-23).
   capacity_providers = ["FARGATE", "FARGATE_SPOT"]
 
   default_capacity_provider_strategy {
