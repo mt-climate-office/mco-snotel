@@ -67,6 +67,35 @@ resource "aws_s3_bucket_cors_configuration" "outputs" {
   }
 }
 
+# Lifecycle (2026-12-23 mco-aws audit). The bucket is versioned and had no
+# rules, so every overwrite kept its old version for good. Noncurrent versions
+# now expire 30 days after they are replaced, and leftover delete markers and
+# incomplete multipart uploads are cleaned up. Same rule as mco-snotel-test.
+resource "aws_s3_bucket_lifecycle_configuration" "outputs" {
+  bucket = aws_s3_bucket.outputs.id
+
+  rule {
+    id     = "expire-noncurrent"
+    status = "Enabled"
+
+    filter {}
+
+    noncurrent_version_expiration {
+      noncurrent_days = 30
+    }
+
+    expiration {
+      expired_object_delete_marker = true
+    }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+  }
+
+  depends_on = [aws_s3_bucket_versioning.outputs]
+}
+
 # No lifecycle transition for plots/: at ~75 KB each they are under S3's
 # 128 KB minimum for moving to Standard-IA (and IA would bill each as 128 KB),
 # so the rule mco-snodas uses for its larger plots would do nothing here.

@@ -1,12 +1,15 @@
 resource "aws_cloudwatch_log_group" "pipeline" {
-  name              = "/ecs/${var.project_name}"
-  retention_in_days = var.log_retention_days
+  name = "/ecs/${var.project_name}"
+  # One year (2026-12-23 mco-aws audit). The group was at 3653 days: the
+  # landing zone lengthened it at creation, and retention was ignored here.
+  # It no longer is, so Terraform holds the cap.
+  retention_in_days = 365
   tags              = local.common_tags
 
   lifecycle {
-    # The org-level policy automatically applies a KMS key and may set a longer
-    # retention. Ignore both so Terraform doesn't fight account-wide controls.
-    ignore_changes = [kms_key_id, retention_in_days]
+    # The org-level policy automatically applies a KMS key; ignore it so
+    # Terraform doesn't fight account-wide controls.
+    ignore_changes = [kms_key_id]
   }
 }
 
