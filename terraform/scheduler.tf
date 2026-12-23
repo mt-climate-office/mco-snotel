@@ -19,8 +19,14 @@ resource "aws_scheduler_schedule" "daily" {
 
     ecs_parameters {
       task_definition_arn = aws_ecs_task_definition.pipeline.arn
-      launch_type         = "FARGATE"
-      task_count          = 1
+      # Fargate Spot (since 2026-12-23, mco-aws audit). AWS can stop a
+      # Spot task with two minutes' warning; the task-failed rule
+      # reports it, and the next scheduled run catches up.
+      capacity_provider_strategy {
+        capacity_provider = "FARGATE_SPOT"
+        weight            = 1
+      }
+      task_count = 1
 
       network_configuration {
         assign_public_ip = var.assign_public_ip
@@ -64,8 +70,14 @@ resource "aws_scheduler_schedule" "normals_annual" {
 
     ecs_parameters {
       task_definition_arn = aws_ecs_task_definition.pipeline.arn
-      launch_type         = "FARGATE"
-      task_count          = 1
+      # Fargate Spot (since 2026-12-23, mco-aws audit). AWS can stop a
+      # Spot task with two minutes' warning; the task-failed rule
+      # reports it, and the next scheduled run catches up.
+      capacity_provider_strategy {
+        capacity_provider = "FARGATE_SPOT"
+        weight            = 1
+      }
+      task_count = 1
 
       network_configuration {
         assign_public_ip = var.assign_public_ip

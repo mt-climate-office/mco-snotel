@@ -3,7 +3,7 @@ resource "aws_ecs_cluster" "pipeline" {
 
   setting {
     name  = "containerInsights"
-    value = "enabled"
+    value = "disabled" # since 2026-12-23 (mco-aws audit): little use for a one-shot task, and it costs
   }
 
   tags = local.common_tags
@@ -15,7 +15,7 @@ resource "aws_ecs_cluster_capacity_providers" "pipeline" {
   capacity_providers = ["FARGATE", "FARGATE_SPOT"]
 
   default_capacity_provider_strategy {
-    capacity_provider = "FARGATE"
+    capacity_provider = "FARGATE_SPOT"
     weight            = 100
     base              = 1
   }
