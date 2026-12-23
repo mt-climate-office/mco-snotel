@@ -246,17 +246,8 @@ set `image_digest` to its digest, and `terraform apply`.
 The shadow setup (a disabled daily task on a private copy of the bucket,
 `mco-snotel-test`, to show a change left the outputs as they were) was retired
 2026-12-23 in the mco-aws AWS improvement plan. Its Terraform is in git
-history (`terraform/shadow.tf`); `scripts/parity/seed.sh`
-needs it back. `terraform/shadow-retired.tf` makes Terraform forget the test
-bucket without deleting it. After the apply, empty and delete it by hand:
-
-```bash
-# every object version and delete marker, then the bucket (irreversible)
-aws s3api delete-bucket --bucket mco-snotel-test --profile mco   # fails until empty
-```
-
-Empty it first, for example with the S3 console's "Empty" action, which
-removes every version. Then delete `terraform/shadow-retired.tf`.
+history (`terraform/shadow.tf`), and `scripts/parity/seed.sh`
+needs it back. The test bucket was emptied and deleted the same day.
 
 ## Alerts
 
