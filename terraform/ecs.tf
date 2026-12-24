@@ -11,11 +11,12 @@ resource "aws_ecs_cluster" "pipeline" {
 
 resource "aws_ecs_cluster_capacity_providers" "pipeline" {
   cluster_name = aws_ecs_cluster.pipeline.name
-  # FARGATE_SPOT runs the scheduled tasks (since 2026-12-23).
+  # FARGATE_SPOT stays registered but unused: the schedules run on-demand
+  # (Spot tried and reverted 2026-12-23).
   capacity_providers = ["FARGATE", "FARGATE_SPOT"]
 
   default_capacity_provider_strategy {
-    capacity_provider = "FARGATE_SPOT"
+    capacity_provider = "FARGATE"
     weight            = 100
     base              = 1
   }
